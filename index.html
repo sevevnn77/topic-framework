@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9系新能源汽车 | 专题纵深分析</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --primary-dark: #00a8cc;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-hover: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --text-sub: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景效果 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 0%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ========== ① 话题锚点模块 ========== */
+        .anchor-section {
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .topic-tag {
+            padding: 0.375rem 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .topic-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .topic-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .topic-definition {
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .anchor-meta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stage-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: #ef4444;
+        }
+
+        .stage-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .update-time {
+            color: var(--text-sub);
+            font-size: 0.875rem;
+        }
+
+        .follow-btn {
+            margin-left: auto;
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 8px;
+            color: var(--bg-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ========== ② 结构导览模块 ========== */
+        .nav-section {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-card);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--bg-card);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ========== 通用模块样式 ========== */
+        .section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* ========== ③ 关键变量拆解模块 ========== */
+        .variable-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .variable-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .variable-card.warning {
+            border-left: 3px solid var(--warning);
+        }
+
+        .variable-card.danger {
+            border-left: 3px solid var(--danger);
+        }
+
+        .variable-card.success {
+            border-left: 3px solid var(--success);
+        }
+
+        .variable-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .variable-icon {
+            font-size: 1.5rem;
+        }
+
+        .variable-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .variable-bg {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .variable-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .data-item {
+            background: var(--bg-hover);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .data-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 0.25rem;
+        }
+
+        .data-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .data-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .variable-debate {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .variable-debate-label {
+            font-size: 0.8rem;
+            color: var(--warning);
+            margin-bottom: 0.25rem;
+        }
+
+        .variable-judgment {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .variable-judgment strong {
+            color: var(--success);
+        }
+
+        /* ========== ④ 时间线模块 ========== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            margin-left: -5px;
+        }
+
+        .timeline-item.important::before {
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-type {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-hover);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ========== ⑤ 信号模块 ========== */
+        .signals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .signal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .signal-card.high::before { background: var(--danger); }
+        .signal-card.medium::before { background: var(--warning); }
+        .signal-card.low::before { background: var(--success); }
+
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .signal-title {
+            font-weight: 600;
+        }
+
+        .signal-trend {
+            font-size: 1.25rem;
+        }
+
+        .signal-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .signal-card.high .signal-value { color: var(--danger); }
+        .signal-card.medium .signal-value { color: var(--warning); }
+        .signal-card.low .signal-value { color: var(--success); }
+
+        .signal-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ⑥ 内容聚合模块 ========== */
+        .content-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .content-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .content-tab:hover, .content-tab.active {
+            color: var(--primary);
+        }
+
+        .content-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .content-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .content-item:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .content-info h4 {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .content-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .content-tag {
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-hover);
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .hot-badge {
+            padding: 0.25rem 0.5rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--danger);
+        }
+
+        /* ========== ⑦ 分歧模块 ========== */
+        .debate-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(124, 58, 237, 0.05));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .debate-title {
+            text-align: center;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .debate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .debate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .debate-side {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .debate-side.left {
+            border-left: 3px solid var(--primary);
+        }
+
+        .debate-side.right {
+            border-right: 3px solid var(--secondary);
+        }
+
+        .debate-position {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .debate-view {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .debate-points {
+            list-style: none;
+        }
+
+        .debate-points li {
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .debate-points li::before {
+            content: '•';
+            color: var(--primary);
+        }
+
+        .debate-supporters {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        /* ========== ⑧ 订阅模块 ========== */
+        .subscribe-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .subscribe-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .subscribe-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 10px;
+            color: var(--bg-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- ① 话题锚点模块 -->
+    <section class="anchor-section" id="anchor">
+        <div class="container">
+            <div class="topic-tags" id="topic-tags"></div>
+            <h1 class="topic-title" id="topic-title"></h1>
+            <p class="topic-subtitle" id="topic-subtitle"></p>
+            <div class="topic-definition" id="topic-definition"></div>
+            
+            <div class="anchor-meta">
+                <span class="stage-badge" id="stage-badge"></span>
+                <span class="update-time" id="update-time"></span>
+                <button class="follow-btn" id="follow-btn"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ② 结构导览模块 -->
+    <nav class="nav-section" id="navigation">
+        <div class="container">
+            <div class="nav-list" id="nav-list"></div>
+        </div>
+    </nav>
+
+    <!-- ③ 关键变量拆解模块 -->
+    <section class="section" id="variables">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">🔍</span>
+                关键变量拆解
+            </h2>
+            <div id="variables-container"></div>
+        </div>
+    </section>
+
+    <!-- ④ 时间线模块 -->
+    <section class="section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">📅</span>
+                演化时间线
+            </h2>
+            <div class="timeline" id="timeline-container"></div>
+        </div>
+    </section>
+
+    <!-- ⑤ 信号模块 -->
+    <section class="section" id="signals">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">📊</span>
+                重要信号
+            </h2>
+            <div class="signals-grid" id="signals-container"></div>
+        </div>
+    </section>
+
+    <!-- ⑥ 内容聚合模块 -->
+    <section class="section" id="contents">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">📚</span>
+                相关深度内容
+            </h2>
+            <div class="content-tabs" id="content-tabs"></div>
+            <div class="content-list" id="content-list"></div>
+        </div>
+    </section>
+
+    <!-- ⑦ 分歧模块 -->
+    <section class="section" id="debate">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">⚖️</span>
+                市场分歧
+            </h2>
+            <div class="debate-section" id="debate-container"></div>
+        </div>
+    </section>
+
+    <!-- ⑧ 订阅模块 -->
+    <section class="section" id="subscription">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">🔔</span>
+                订阅更新
+            </h2>
+            <div class="subscribe-section" id="subscribe-container"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>话题纵深型专题框架 | 可复用 · 可扩展 · 持续追踪</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        // 渲染话题锚点
+        function renderAnchor() {
+            const cfg = TOPIC_CONFIG.anchor;
+            
+            document.getElementById('topic-tags').innerHTML = cfg.tags.map(tag => 
+                `<span class="topic-tag">${tag}</span>`
+            ).join('');
+            
+            document.getElementById('topic-title').textContent = cfg.title;
+            document.getElementById('topic-subtitle').textContent = cfg.subtitle;
+            document.getElementById('topic-definition').textContent = cfg.definition;
+            
+            const stageBadge = document.getElementById('stage-badge');
+            stageBadge.textContent = cfg.stage;
+            stageBadge.style.color = cfg.stageColor;
+            stageBadge.style.borderColor = cfg.stageColor + '4D';
+            stageBadge.style.background = cfg.stageColor + '1A';
+            
+            document.getElementById('update-time').textContent = `更新时间：${cfg.lastUpdated}`;
+            document.getElementById('follow-btn').textContent = `关注 (${cfg.followCount})`;
+        }
+
+        // 渲染导航
+        function renderNavigation() {
+            const navList = document.getElementById('nav-list');
+            const sections = TOPIC_CONFIG.navigation.sections;
+            
+            navList.innerHTML = sections.map((section, index) => 
+                `<button class="nav-item ${index === 0 ? 'active' : ''}" onclick="scrollToSection('${section.id}')">
+                    ${section.title}
+                </button>`
+            ).join('');
+        }
+
+        // 渲染变量拆解
+        function renderVariables() {
+            const container = document.getElementById('variables-container');
+            const variables = TOPIC_CONFIG.variables;
+            
+            container.innerHTML = variables.map(v => `
+                <div class="variable-card ${v.status}" id="${v.id}">
+                    <div class="variable-header">
+                        <span class="variable-icon">${v.icon}</span>
+                        <h3 class="variable-title">${v.title}</h3>
+                    </div>
+                    <p class="variable-bg">${v.background}</p>
+                    
+                    <div class="variable-data">
+                        ${v.data.map(d => `
+                            <div class="data-item">
+                                <div class="data-label">${d.label}</div>
+                                <div class="data-value">${d.value}</div>
+                                <div class="data-desc">${d.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="variable-debate">
+                        <div class="variable-debate-label">分歧点</div>
+                        <div>${v.分歧}</div>
+                    </div>
+                    
+                    <div class="variable-judgment">
+                        <strong>判断：</strong>${v.judgment}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染时间线
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            const timeline = TOPIC_CONFIG.timeline;
+            
+            container.innerHTML = timeline.map(t => `
+                <div class="timeline-item ${t.important ? 'important' : ''}">
+                    <div class="timeline-date">${t.date}</div>
+                    <div class="timeline-title">${t.title}</div>
+                    <span class="timeline-type">${t.type}</span>
+                    <div class="timeline-content">${t.content}</div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染信号
+        function renderSignals() {
+            const container = document.getElementById('signals-container');
+            const signals = TOPIC_CONFIG.signals;
+            
+            container.innerHTML = signals.map(s => {
+                const trendIcon = s.trend === 'up' ? '📈' : s.trend === 'down' ? '📉' : '➡️';
+                return `
+                    <div class="signal-card ${s.level}">
+                        <div class="signal-header">
+                            <span class="signal-title">${s.title}</span>
+                            <span class="signal-trend">${trendIcon}</span>
+                        </div>
+                        <div class="signal-value">${s.value}</div>
+                        <div class="signal-desc">${s.desc}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 渲染内容聚合
+        function renderContents() {
+            const tabs = document.getElementById('content-tabs');
+            const list = document.getElementById('content-list');
+            const contents = TOPIC_CONFIG.contents;
+            
+            tabs.innerHTML = contents.categories.map((cat, index) => 
+                `<button class="content-tab ${index === 0 ? 'active' : ''}">${cat}</button>`
+            ).join('');
+            
+            list.innerHTML = contents.items.map(item => `
+                <div class="content-item">
+                    <div class="content-info">
+                        <h4>${item.title}</h4>
+                        <div class="content-meta">
+                            <span>${item.source}</span>
+                            <span>${item.date}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="content-tag">${item.category}</span>
+                        ${item.hot ? '<span class="hot-badge">🔥 热门</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染分歧
+        function renderDebate() {
+            const container = document.getElementById('debate-container');
+            const debate = TOPIC_CONFIG.debate;
+            
+            container.innerHTML = `
+                <div class="debate-title">${debate.topic}</div>
+                <div class="debate-grid">
+                    <div class="debate-side left">
+                        <div class="debate-position">${debate.left.position}</div>
+                        <div class="debate-view">${debate.left.view}</div>
+                        <ul class="debate-points">
+                            ${debate.left.points.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                        <div class="debate-supporters">支持者：${debate.left.supporters.join('、')}</div>
+                    </div>
+                    
+                    <div class="debate-side right">
+                        <div class="debate-position">${debate.right.position}</div>
+                        <div class="debate-view">${debate.right.view}</div>
+                        <ul class="debate-points">
+                            ${debate.right.points.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                        <div class="debate-supporters">支持者：${debate.right.supporters.join('、')}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染订阅
+        function renderSubscription() {
+            const container = document.getElementById('subscribe-container');
+            const sub = TOPIC_CONFIG.subscription;
+            
+            container.innerHTML = `
+                <div class="subscribe-stats">
+                    <div>
+                        <div class="stat-number">${sub.followers.toLocaleString()}</div>
+                        <div class="stat-label">关注者</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">${sub.updatesThisWeek}</div>
+                        <div class="stat-label">本周更新</div>
+                    </div>
+                </div>
+                <button class="subscribe-btn">订阅此话题，获取更新提醒</button>
+            `;
+        }
+
+        // 滚动到指定区域
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAnchor();
+            renderNavigation();
+            renderVariables();
+            renderTimeline();
+            renderSignals();
+            renderContents();
+            renderDebate();
+            renderSubscription();
+        });
+    </script>
+</body>
+</html>
